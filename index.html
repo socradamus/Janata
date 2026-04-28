@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laughing Waters – A Nature Community in Bangalore</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest: #1a3d2b;
+    --leaf: #2d6a4f;
+    --sage: #52b788;
+    --mist: #e8f5e0;
+    --sun: #f4a261;
+    --dawn: #f9c74f;
+    --bark: #3d2b1a;
+    --cream: #fafdf6;
+    --white: #ffffff;
+    --text: #1a2e1f;
+    --muted: #5a7a62;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(250,253,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,106,79,0.1);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { height: 44px; width: auto; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--forest); text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta {
+    background: var(--forest); color: var(--white); border: none;
+    padding: 8px 20px; border-radius: 100px; font-size: 13px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--leaf); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0d2b1a 0%, #1a3d2b 40%, #2d6a4f 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 8rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-art {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image: radial-gradient(circle at 20% 50%, #52b788 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, #f4a261 0%, transparent 40%),
+                      radial-gradient(circle at 60% 80%, #f9c74f 0%, transparent 35%);
+  }
+  .hero-badge {
+    background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4);
+    color: var(--sage); font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--dawn); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.7);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sun); color: var(--bark);
+    padding: 14px 32px; border-radius: 100px; border: none;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    text-decoration: none; transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--dawn); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: 14px 32px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 15px; font-weight: 400; cursor: pointer;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 5rem;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hero-stat-num {
+    font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 300;
+    color: var(--dawn); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.35); font-size: 12px; letter-spacing: 0.1em;
+    text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-arrow { width: 1px; height: 32px; background: rgba(255,255,255,0.2); animation: scrollpulse 2s ease-in-out infinite; }
+  @keyframes scrollpulse { 0%,100%{opacity:.2;transform:scaleY(1)} 50%{opacity:.8;transform:scaleY(1.3)} }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; line-height: 1.2; color: var(--forest);
+    max-width: 600px; margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 16px; line-height: 1.8; color: var(--muted);
+    max-width: 640px; font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center; margin-top: 4rem;
+  }
+  .about-visual {
+    background: var(--mist); border-radius: 2rem;
+    padding: 3rem; display: flex; flex-direction: column; gap: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(82,183,136,0.15);
+  }
+  .fact-row { display: flex; align-items: center; gap: 1rem; }
+  .fact-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--white); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(26,61,43,0.1);
+  }
+  .fact-text strong { display: block; font-size: 15px; font-weight: 500; color: var(--forest); }
+  .fact-text span { font-size: 13px; color: var(--muted); }
+  .vision-box {
+    background: var(--forest); border-radius: 1.5rem; padding: 2.5rem;
+    margin-top: 3rem;
+  }
+  .vision-box h3 {
+    font-family: 'Fraunces', serif; font-weight: 300; font-size: 1.4rem;
+    color: var(--dawn); margin-bottom: 1rem;
+  }
+  .vision-box p { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.75); font-weight: 300; }
+
+  /* ECOSYSTEM */
+  .ecosystem { background: var(--cream); }
+  .eco-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem;
+  }
+  .eco-card {
+    background: var(--white); border-radius: 1.5rem; padding: 2rem;
+    border: 1px solid rgba(45,106,79,0.08); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .eco-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,61,43,0.1); }
+  .eco-card-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    width: 56px; height: 56px; background: var(--mist); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .eco-card h3 { font-size: 16px; font-weight: 500; color: var(--forest); margin-bottom: 0.5rem; }
+  .eco-card p { font-size: 14px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+  .eco-highlight {
+    margin-top: 1.5rem; background: var(--forest); border-radius: 1.5rem;
+    padding: 3rem; color: var(--white);
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+  }
+  .eco-highlight p {
+    font-size: 1.1rem; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,0.8);
+  }
+  .eco-highlight p strong { color: var(--dawn); font-weight: 500; }
+  .nature-nums {
+    display: flex; flex-direction: column; gap: 1rem; text-align: center;
+  }
+  .nature-num-val {
+    font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 300; color: var(--sage);
+  }
+  .nature-num-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* COMMITTEE */
+  .committee { background: var(--white); }
+  .committee-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .member-card {
+    background: var(--cream); border-radius: 1.25rem; padding: 1.75rem;
+    border: 1px solid rgba(45,106,79,0.08);
+  }
+  .member-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--forest); display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 16px; font-weight: 300;
+    color: var(--dawn); margin-bottom: 1rem; letter-spacing: 0.02em;
+  }
+  .member-name { font-size: 15px; font-weight: 500; color: var(--forest); margin-bottom: 4px; }
+  .member-role {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--sage);
+  }
+  .committee-contact {
+    margin-top: 3rem; background: var(--mist); border-radius: 1.25rem;
+    padding: 2rem; display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
+  }
+  .contact-item { display: flex; align-items: center; gap: 10px; }
+  .contact-item a { color: var(--forest); font-weight: 500; text-decoration: none; font-size: 15px; }
+  .contact-item a:hover { color: var(--sage); }
+
+  /* CONTACT */
+  .contact-section { background: var(--forest); }
+  .contact-section .section-label { color: var(--sage); }
+  .contact-section .section-title { color: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem;
+  }
+  .contact-detail { margin-bottom: 2rem; }
+  .contact-detail-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 6px;
+  }
+  .contact-detail-value { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.6; font-weight: 300; }
+  .contact-detail-value a { color: var(--dawn); text-decoration: none; }
+  .contact-detail-value a:hover { text-decoration: underline; }
+  .map-link-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white); padding: 12px 24px; border-radius: 100px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: background 0.2s; margin-top: 1rem;
+  }
+  .map-link-btn:hover { background: rgba(255,255,255,0.18); }
+
+  /* FOOTER */
+  footer {
+    background: #0d2b1a; padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .reg-ribbon {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px; padding: 6px 18px; font-size: 12px;
+    color: rgba(255,255,255,0.4); letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .eco-grid { grid-template-columns: 1fr; }
+    .eco-highlight { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="LW_Logo.jpg" alt="Laughing Waters logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#ecosystem">Our Ecosystem</a></li>
+    <li><a href="#committee">Committee</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-art"></div>
+  <div class="hero-badge">Whitefield, Bangalore · Est. 2001</div>
+  <h1>Where <em>nature</em><br>is the neighbour</h1>
+  <p class="hero-sub">A vibrant residential community nestled in 44 acres of lush greenery in the heart of Whitefield — co-living with birds, trees, and the gentle sound of water.</p>
+  <div class="hero-actions">
+    <a href="#ecosystem" class="btn-primary">Explore our world</a>
+    <a href="#contact" class="btn-ghost">Find us on the map</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">44</div>
+      <div class="hero-stat-label">Acres of green</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">200+</div>
+      <div class="hero-stat-label">Families</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">80+</div>
+      <div class="hero-stat-label">Bird species</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">150+</div>
+      <div class="hero-stat-label">Plant species</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-label">Our story</div>
+    <h2 class="section-title">A community rooted in nature since 2001</h2>
+    <p class="section-body">Laughing Waters was founded on a simple but profound conviction — that people flourish when they live alongside nature, not apart from it. For over two decades, our residents have grown, celebrated, and protected this rare green haven together.</p>
+
+    <div class="about-grid">
+      <div>
+        <div class="vision-box">
+          <h3>Our vision</h3>
+          <p>To nurture a thriving community where residents and nature coexist in harmony — preserving biodiversity, fostering well-being, and setting a model for sustainable urban living in Bangalore.</p>
+        </div>
+        <div style="margin-top:1.5rem; padding: 2rem; background: var(--mist); border-radius: 1.25rem;">
+          <h3 style="font-family:'Fraunces',serif; font-weight:300; font-size:1.2rem; color:var(--forest); margin-bottom:.75rem;">Our mission</h3>
+          <p style="font-size:15px; line-height:1.8; color:var(--muted); font-weight:300;">To maintain and enrich our green ecosystem, empower an engaged resident community, provide world-class shared amenities, and ensure that every decision we make puts the health of our land and its people first.</p>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="section-label" style="margin-bottom:0.5rem;">Society details</div>
+        <div class="fact-row">
+          <div class="fact-icon">📋</div>
+          <div class="fact-text">
+            <strong>Registration number</strong>
+            <span>KA04AML091243</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">📅</div>
+          <div class="fact-text">
+            <strong>Year of registration</strong>
+            <span>2001</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">📍</div>
+          <div class="fact-text">
+            <strong>Address</strong>
+            <span>32, Old Airport Road, Ramagondanahalli, Bangalore 560066</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">🌿</div>
+          <div class="fact-text">
+            <strong>Land area</strong>
+            <span>44 acres of green space in Whitefield</span>
+          </div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-icon">🏡</div>
+          <div class="fact-text">
+            <strong>Resident community</strong>
+            <span>Over 200 diverse families</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section class="ecosystem" id="ecosystem">
+  <div class="container">
+    <div class="section-label">Our ecosystem</div>
+    <h2 class="section-title">Life thrives here — in every form</h2>
+    <p class="section-body">From morning birdsong to monsoon-proof soil, Laughing Waters is an ecosystem unlike any other in Bangalore. Discover what makes living here truly special.</p>
+
+    <div class="eco-grid">
+      <div class="eco-card">
+        <div class="eco-card-icon">🐦</div>
+        <h3>Rich birdlife</h3>
+        <p>Over 80 species of birds call this campus home. With no mobile tower radiation and abundant tree cover, our skies are alive year-round.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">🌳</div>
+        <h3>Dense tree canopy</h3>
+        <p>More than 150 plant species form an unbroken canopy of green throughout the year, providing shade, clean air, and ecological balance.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">🦋</div>
+        <h3>Butterfly garden</h3>
+        <p>Dozens of butterfly species flutter through our gardens — a living indicator of our commitment to chemical-free, biodiverse land management.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">🏀</div>
+        <h3>Sport &amp; leisure</h3>
+        <p>Basketball court, pickleball court, soccer field, a gazebo, and a multi-functional space — all thoughtfully blended with surrounding greenery.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">💧</div>
+        <h3>Fully operational STP</h3>
+        <p>Our sewage treatment plant recycles precious water back into our green cover — a sustainable closed loop we are proud to operate.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-card-icon">🌧</div>
+        <h3>Zero water logging</h3>
+        <p>Probably the only community in Bangalore with no water logging during monsoons, thanks to healthy soil, tree roots, and thoughtful land management.</p>
+      </div>
+    </div>
+
+    <div class="eco-highlight">
+      <div>
+        <p>Our residents are a wonderful mosaic of <strong>young families, retirees, ex-armed forces, professionals, and NRIs</strong> — united by one conviction: nature comes first. No mobile towers, no harmful radiation, just the sound of birds and the rustle of leaves.</p>
+      </div>
+      <div class="nature-nums">
+        <div>
+          <div class="nature-num-val">80+</div>
+          <div class="nature-num-label">Bird species</div>
+        </div>
+        <div>
+          <div class="nature-num-val">150+</div>
+          <div class="nature-num-label">Plant species</div>
+        </div>
+        <div>
+          <div class="nature-num-val">40+</div>
+          <div class="nature-num-label">Butterfly species</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITTEE -->
+<section class="committee" id="committee">
+  <div class="container">
+    <div class="section-label">Governance</div>
+    <h2 class="section-title">The managing committee</h2>
+    <p class="section-body">Laughing Waters is resident-governed. Our elected committee guides the community with transparency, care, and a deep love for this place.</p>
+
+    <div class="committee-grid">
+      <div class="member-card">
+        <div class="member-avatar">SK</div>
+        <div class="member-name">Sunil Kumar</div>
+        <div class="member-role">President</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">VG</div>
+        <div class="member-name">Venkateswarulu G</div>
+        <div class="member-role">Secretary</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">RS</div>
+        <div class="member-name">Rajiv Saxena</div>
+        <div class="member-role">Treasurer</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">RN</div>
+        <div class="member-name">Ravindra Naidu</div>
+        <div class="member-role">Vice President</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">SR</div>
+        <div class="member-name">Shuaib Rizvi</div>
+        <div class="member-role">Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">Ra</div>
+        <div class="member-name">Ratnasri</div>
+        <div class="member-role">Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">Ka</div>
+        <div class="member-name">Kanchana</div>
+        <div class="member-role">Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">Na</div>
+        <div class="member-name">Nagabhushanam</div>
+        <div class="member-role">Member</div>
+      </div>
+    </div>
+
+    <div class="committee-contact">
+      <div>
+        <div class="section-label" style="margin-bottom:4px;">Reach the committee</div>
+        <p style="font-size:14px;color:var(--muted);font-weight:300;">For governance inquiries, resident matters, or general correspondence</p>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+        <div class="contact-item">
+          <span style="font-size:16px;">✉️</span>
+          <a href="mailto:mc@laughingwaters.co.in">mc@laughingwaters.co.in</a>
+        </div>
+        <div class="contact-item">
+          <span style="font-size:16px;">📞</span>
+          <a href="tel:9886098860">9886098860</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label">Find us</div>
+    <h2 class="section-title">Visit Laughing Waters</h2>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Address</div>
+          <div class="contact-detail-value">32, Old Airport Road<br>Ramagondanahalli<br>Bangalore – 560066</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Office email</div>
+          <div class="contact-detail-value"><a href="mailto:office@laughingwaters.co.in">office@laughingwaters.co.in</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Committee email</div>
+          <div class="contact-detail-value"><a href="mailto:mc@laughingwaters.co.in">mc@laughingwaters.co.in</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-value"><a href="tel:9886098860">9886098860</a></div>
+        </div>
+        <a href="https://maps.app.goo.gl/F2aEz75qg2iL4eQ1A" target="_blank" class="map-link-btn">
+          <span>📍</span> Open in Google Maps
+        </a>
+      </div>
+      <div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Getting here</div>
+          <div class="contact-detail-value">Located in Ramagondanahalli, just off Old Airport Road in Whitefield, Bangalore. Easily accessible from the IT corridor and ITPL.</div>
+        </div>
+        <div style="margin-top:2rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:1.25rem; padding:1.75rem;">
+          <div class="contact-detail-label" style="margin-bottom:1rem;">Society registration</div>
+          <div class="contact-detail-value" style="font-size:13px; opacity:0.7;">
+            Registered under the Karnataka Societies Registration Act<br>
+            <span style="color:var(--dawn); font-weight:500; font-size:15px;">KA04AML091243</span><br>
+            <span style="font-size:12px; margin-top:4px; display:block;">Year of registration: 2001</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Laughing Waters Residents' Association · Bangalore</p>
+  <div class="reg-ribbon">Reg. No. KA04AML091243</div>
+</footer>
+
+</body>
+</html>
